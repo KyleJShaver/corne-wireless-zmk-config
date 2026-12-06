@@ -8,8 +8,15 @@
 
 #include <dt-bindings/zmk/matrix_transform.h>
 
-#include <layouts/foostan/corne/6column.dtsi>
+/*
+ * IMPORTANT: include order defines the physical-layout index.
+ * The stock Corne halves (corne_left/corne_right) include 5column first,
+ * then 6column, so their indices are: 5col = 0, 6col = 1. The central
+ * pushes its selected index to the peripherals, so the dongle MUST use
+ * the same order or the halves get switched to the wrong transform.
+ */
 #include <layouts/foostan/corne/5column.dtsi>
+#include <layouts/foostan/corne/6column.dtsi>
 
 &foostan_corne_6col_layout {
     transform = <&default_transform>;
